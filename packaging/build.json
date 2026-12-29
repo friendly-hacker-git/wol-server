@@ -1,0 +1,159 @@
+{
+  "name": "wol-server",
+  "app": "WoL",
+  "version": "1.0.0",
+  "release": "1",
+  "summary": "Wake-on-LAN web UI with scheduled starts",
+  "description": [
+    "WoL provides a small web interface to wake devices over the LAN",
+    "and to schedule one-time or weekly Wake-on-LAN starts. The package runs",
+    "the PHP web server and the background scheduler as a systemd service.",
+    "Device configuration lives in /etc/wol-server/device_config.php.",
+    "Private data and schedules live in /var/lib/wol-server."
+  ],
+  "maintainer": "Open Code (AI) <noreply@localhost>",
+  "homepage": "https://opencode.ai",
+  "license": "CC0-1.0",
+  "targets": [
+    "deb",
+    "rpm",
+    "arch"
+  ],
+  "linux_root": "packaging/linux-root",
+  "linux_files": [
+    {
+      "src": "WoL",
+      "dest": "opt/wol-server/WoL"
+    },
+    {
+      "src": "systemdata",
+      "dest": "opt/wol-server/systemdata"
+    },
+    {
+      "src": "project_infos",
+      "dest": "opt/wol-server/project_infos"
+    },
+    {
+      "src": "start-server.sh",
+      "dest": "opt/wol-server/start-server.sh",
+      "mode": "0755"
+    },
+    {
+      "src": "router.php",
+      "dest": "opt/wol-server/router.php"
+    },
+    {
+      "src": "index.html",
+      "dest": "opt/wol-server/index.html"
+    },
+    {
+      "src": "packaging/defaults/php-auth-config.php",
+      "dest": "usr/share/wol-server/defaults/php-auth-config.php",
+      "mode": "0600"
+    },
+    {
+      "src": "packaging/defaults/server-config.php",
+      "dest": "usr/share/wol-server/defaults/server-config.php",
+      "mode": "0600"
+    },
+    {
+      "src": "packaging/defaults/translation-config.php",
+      "dest": "usr/share/wol-server/defaults/translation-config.php",
+      "mode": "0600"
+    },
+    {
+      "src": "packaging/defaults/device_config.php",
+      "dest": "usr/share/wol-server/defaults/device_config.php",
+      "mode": "0600"
+    },
+    {
+      "src": "packaging/defaults/data.htaccess",
+      "dest": "usr/share/wol-server/defaults/data.htaccess"
+    },
+    {
+      "src": "packaging/defaults/data.htaccess",
+      "dest": "var/lib/wol-server/.htaccess"
+    },
+    {
+      "src": "project_infos/README.md",
+      "dest": "usr/share/doc/wol-server/README.md"
+    },
+    {
+      "src": "project_infos/LICENSE",
+      "dest": "usr/share/licenses/wol-server/LICENSE"
+    }
+  ],
+  "remove": [
+    "opt/wol-server/WoL/settings/php-auth-config.php",
+    "opt/wol-server/WoL/settings/server-config.php",
+    "opt/wol-server/WoL/settings/translation-config.php",
+    "opt/wol-server/WoL/settings/device_config.php"
+  ],
+  "linux_links": [
+    {
+      "path": "opt/wol-server/data",
+      "target": "/var/lib/wol-server"
+    },
+    {
+      "path": "opt/wol-server/WoL/settings/php-auth-config.php",
+      "target": "/etc/wol-server/php-auth-config.php"
+    },
+    {
+      "path": "opt/wol-server/WoL/settings/server-config.php",
+      "target": "/etc/wol-server/server-config.php"
+    },
+    {
+      "path": "opt/wol-server/WoL/settings/translation-config.php",
+      "target": "/etc/wol-server/translation-config.php"
+    },
+    {
+      "path": "opt/wol-server/WoL/settings/device_config.php",
+      "target": "/etc/wol-server/device_config.php"
+    }
+  ],
+  "linux_modes": [
+    {
+      "path": "var/lib/wol-server",
+      "mode": "0700"
+    }
+  ],
+  "debian_scripts": {
+    "preinst": "packaging/debian/preinst",
+    "postinst": "packaging/debian/postinst",
+    "prerm": "packaging/debian/prerm",
+    "postrm": "packaging/debian/postrm"
+  },
+  "rpm_scriptlets": "packaging/rpm-scriptlets.txt",
+  "arch_install": "packaging/arch.INSTALL",
+  "depends": {
+    "deb": [
+      "php-cli (>= 7.4)",
+      "php-curl",
+      "ca-certificates",
+      "systemd"
+    ],
+    "rpm": [
+      "php-cli >= 7.4",
+      "php-curl",
+      "ca-certificates",
+      "systemd"
+    ],
+    "arch": [
+      "php",
+      "ca-certificates",
+      "systemd"
+    ]
+  },
+  "deb_arches": [
+    "all",
+    "arm64"
+  ],
+  "outputs": {
+    "deb_debian": "WoL_Debian.deb",
+    "deb_debian_arm64": "WoL_Debian_ARM64.deb",
+    "deb_ubuntu": "WoL_Ubuntu.deb",
+    "deb_ubuntu_arm64": "WoL_Ubuntu_ARM64.deb",
+    "rpm": "WoL_Fedora.rpm",
+    "arch": "WoL_Arch.tar.zst"
+  }
+}

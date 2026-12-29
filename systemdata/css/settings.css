@@ -1,0 +1,250 @@
+@charset "UTF-8";
+
+/* Made with Open Code (AI) for the world */
+
+/* ===================================================================================== */
+/*  SETTINGS.CSS                                                                         */
+/*  ===================================================================================== */
+/*                                                                                       */
+/*  All styles of the settings page (settings/index.php) – the tabbed panels,            */
+/*  the device/user rows, the modals and the "?"-help of the translation tab.            */
+/*                                                                                       */
+/*  It is loaded through "base.layout.css" (see the @import inside that file).           */
+/*  This import line exists ONLY in the public project, because the other projects       */
+/*  (private, template, favicon tool) have NO settings page and no settings.css file.    */
+/*  ===================================================================================== */
+
+/* ----- Header: back button group (top-left) ----- */
+/* The single logout button is normally positioned absolutely at the top-left
+   corner (see my-design-general.css). On the settings page it shares that
+   corner with the new "Back" button, so both are wrapped in a flex group
+   that takes over the absolute top-left placement. The back button reuses
+   the "logout-btn" class on purpose: it looks exactly like the logout button. */
+.status-header .header-left {
+	position:absolute;
+	left:0;
+	top:50%;
+	transform:translateY(-50%);
+	display:flex;
+	align-items:center;
+	gap:.5rem;
+	z-index:2;
+}
+.header-left .logout-btn {
+	position:static;
+	transform:none;
+}
+
+/* ----- Tabs ----- */
+.sett-tabs {
+	display:flex; gap:.5rem; margin-bottom:1.25rem; flex-wrap:wrap;
+}
+.sett-tab {
+	padding:.5rem 1.1rem; border:1px solid var(--border); border-radius:8px;
+	color:var(--text); background:transparent; cursor:pointer; font-size:1rem;
+}
+.sett-tab.is-active {
+	background:var(--accent); border-color:var(--accent); color:#fff;
+}
+.sett-panel { display:none; }
+.sett-panel.is-active { display:block; }
+
+/* ----- Status / hint banners ----- */
+.notice {
+	padding:.6rem .9rem; border-radius:8px; margin-bottom:1rem;
+	border:1px solid var(--border); color:var(--text-muted); font-size:.95rem;
+}
+.notice.error { border-color:var(--danger); color:var(--danger); }
+.notice.ok    { border-color:#2cc05a; color:#2cc05a; }
+
+/* ----- Row lists (one row = one device / one user) ----- */
+.sett-list { display:flex; flex-direction:column; gap:.5rem; }
+
+.sett-row {
+	border:1px solid var(--border); border-radius:10px; overflow:hidden;
+	background:var(--bg);
+}
+.sett-row-head {
+	display:flex; align-items:center; gap:.6rem; padding:.55rem .8rem;
+}
+.sett-row-head .row-title { flex:1; font-weight:600; color:var(--text); }
+.sett-row-body {
+	border-top:1px solid var(--border); padding:.9rem;
+	display:grid; gap:.7rem;
+}
+/* Decorative pointer that does NOT toggle anything (the row body below is
+   always visible – there is no collapse). Left purely for looks. */
+.sett-row .chevron { color:var(--text-muted); font-size:1rem; }
+
+/* The action buttons group at the end of a row head. */
+.row-actions { display:flex; gap:.4rem; }
+
+/* Small icon buttons (trash, arrows, close) */
+.icon-btn {
+	display:inline-flex; align-items:center; justify-content:center;
+	width:30px; height:30px; border:1px solid var(--border); border-radius:6px;
+	background:transparent; color:var(--text-muted); cursor:pointer; font-size:1.05rem;
+	line-height:1;
+}
+.icon-btn:hover { border-color:var(--accent); color:var(--text); }
+.icon-btn.danger:hover { border-color:var(--danger); color:var(--danger); background:rgba(211,64,64,.12); }
+.icon-btn[disabled] { opacity:.35; cursor:not-allowed; }
+
+/* The trash icon (Buttons_etc/trash.svg) is drawn BLACK, so the dark
+   theme flips it to white (same trick as the moon/sun icons). */
+.icon-btn .icon-delete { width:17px; height:17px; display:block; filter:invert(1); }
+html[data-theme='light'] .icon-btn .icon-delete { filter:none; }
+
+/* ----- Form fields inside the rows ----- */
+.field { display:flex; flex-direction:column; gap:.25rem; }
+.field label { font-size:.82rem; color:var(--text-muted); }
+.field input[type="text"],
+.field input[type="password"],
+.field input[type="number"] {
+	padding:.5rem .6rem; border:1px solid var(--border); border-radius:6px;
+	background:var(--bg); color:var(--text);
+}
+.field input:focus { outline:none; border-color:var(--accent); }
+
+/* Fields with extra vertical breathing room. */
+.field-gap { margin-bottom:.6rem; }
+.field-gap-top { margin-top:.6rem; }
+
+.field-check { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+.field-check label { font-size:.95rem; color:var(--text); }
+.field-check input[type="checkbox"] { width:16px; height:16px; }
+#modal-device .field-check { margin:.6rem 0; }
+
+/* The mutually exclusive start-mode selection (Wake-on-LAN or Web-UI/URL).
+   Drawn as a small framed box around the two radio buttons. */
+.field-choice {
+	margin:.6rem 0; padding:.8rem 1rem;
+	border:1px solid var(--border); border-radius:10px;
+	display:flex; gap:.6rem 1.5rem; flex-wrap:wrap; align-items:center;
+}
+.field-choice .field-check { margin:0; }
+.field-choice .field-check input[type="radio"] { width:16px; height:16px; }
+.field-choice .field-hint { width:100%; margin:.3rem 0 0; font-size:.85rem; }
+
+/* The mode selection toggles these via the "hidden" attribute. The fields
+   below have an explicit "display" (grid/flex), which would otherwise
+   override the browser's hidden rule – so "hidden" must win here. */
+.js-wol-fields[hidden],
+.js-url-field[hidden],
+.js-ssh-fields[hidden],
+#m-dev-wol-fields[hidden],
+#m-dev-url-field[hidden],
+#m-dev-ssh-fields[hidden] { display:none !important; }
+
+.field-grid { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; }
+@media (max-width:560px){ .field-grid{ grid-template-columns:1fr; } }
+
+/* WoL fields in the "new device" modal are stacked VERTICALLY (IP above
+   MAC) so the long IPv6 addresses cannot overflow the modal on the right. */
+#m-dev-wol-fields { display:flex; flex-direction:column; gap:.7rem; }
+
+/* Small hint texts below fields (the JavaScript shows/hides them). */
+.field-hint { margin-top:.2rem; font-size:.9rem; }
+.field-hint.warn { color:var(--danger); margin-top:.6rem; }
+.user-settings-hint { display:none; }
+#m-dev-hint, #m-user-hint { display:none; }
+
+/* The "+" blank row */
+.add-row {
+	display:flex; align-items:center; justify-content:center;
+	width:100%; margin-top:.5rem;
+	min-height:48px; border:1px dashed var(--border); border-radius:10px;
+	color:var(--text-muted); font-size:1.6rem; font-weight:700; cursor:pointer;
+	background:transparent;
+}
+.add-row:hover { border-color:var(--accent); color:var(--accent); }
+
+/* Save button */
+.save-bar { margin-top:1rem; text-align:right; }
+.save-bar input[type="submit"] {
+	padding:.6rem 1.4rem; border:1px solid var(--accent); border-radius:8px;
+	background:var(--accent); color:#fff; cursor:pointer; font-size:1rem;
+}
+
+/* ----- Translation engine tab ----- */
+/* Heading row of the translation section ("?" help button on the right). */
+.sett-subtitle-row { display:flex; align-items:center; gap:.5rem; }
+.sett-subtitle { font-size:1.05rem; font-weight:600; color:var(--text); }
+.tr-note { margin-top:.4rem; }
+
+.tr-field { display:flex; flex-direction:column; gap:.25rem; margin-bottom:1rem; }
+.tr-field label { font-size:.82rem; color:var(--text-muted); }
+.tr-field input[type="text"] {
+	padding:.5rem .6rem; border:1px solid var(--border); border-radius:6px;
+	background:var(--bg); color:var(--text);
+}
+.tr-field input:focus { outline:none; border-color:var(--accent); }
+
+/* ----- Service status bar (above the LibreTranslate URL field) ----- */
+/* Shows which translation service is in use, or an error when none is
+   reachable (the page then falls back to English). */
+.tr-status {
+	padding:.5rem .8rem; border-radius:8px; margin-bottom:1rem;
+	border:1px solid var(--border); color:var(--text-muted); font-size:.95rem;
+}
+.tr-status.is-ok    { border-color:#2cc05a; color:#2cc05a; }
+.tr-status.is-error { border-color:var(--danger); color:var(--danger); }
+.tr-status.is-none  { border-color:var(--border); color:var(--text-muted); }
+.tr-radio {
+	display:flex; flex-direction:column; gap:.15rem; padding:.55rem .2rem;
+	border:1px solid var(--border); border-radius:8px; padding-left:.7rem;
+	margin-bottom:.6rem;
+}
+.tr-radio input[type="radio"] { width:16px; height:16px; margin-right:.4rem; }
+.tr-radio label { font-weight:600; color:var(--text); cursor:pointer; display:flex; align-items:center; }
+.tr-radio .tr-desc { font-size:.85rem; color:var(--text-muted); margin-left:1.5rem; }
+.tr-url-wrap { transition:opacity .15s ease; }
+.tr-url-wrap[hidden] { display:none !important; }
+
+/* The white round "?" help button with an explanation on hover. */
+.tr-help {
+	position:relative; display:inline-flex; align-items:center; justify-content:center;
+	width:22px; height:22px; margin-left:.45rem; vertical-align:middle;
+	background:#fff; color:#222; border-radius:50%; font-size:14px; font-weight:700;
+	cursor:help; user-select:none;
+}
+.tr-help .tr-tip {
+	display:none; position:fixed; z-index:9999; left:-9999px; top:-9999px;
+	width:560px; max-width:92vw; padding:.8rem .9rem;
+	background:var(--bg); color:var(--text);
+	border:1px solid var(--border); border-radius:10px;
+	box-shadow:0 6px 24px rgba(0,0,0,.25);
+	font-size:.85rem; line-height:1.45; font-weight:400; text-align:left;
+}
+.tr-help:hover .tr-tip, .tr-help:focus .tr-tip { display:block; }
+.tr-help a { color:var(--accent); }
+.tr-tip table { width:100%; border-collapse:collapse; margin-top:.3rem; }
+.tr-tip th, .tr-tip td {
+	border:1px solid var(--border); padding:.25rem .4rem; text-align:left;
+	vertical-align:top; font-size:.72rem;
+}
+.tr-tip th { background:rgba(127,127,127,.12); }
+.tr-tip .tip-name { background:rgba(127,127,127,.18); font-weight:700; }
+/* Hint text inside the Server tab (port description etc.). */
+.sett-hint {
+	margin:.5rem 0 0 0; color:var(--text-muted); font-size:.85rem;
+}
+
+/* ----- Collapsible web-app hint (Access tab) ----- */
+/* Native <details> elements work without any JavaScript. */
+.sett-details {
+	margin-top:.8rem; border:1px solid var(--border); border-radius:8px;
+	padding:.4rem .6rem;
+}
+.sett-details > summary { cursor:pointer; font-weight:600; color:var(--text); }
+.sett-details-inner {
+	margin:.4rem 0 .2rem 1rem; border:1px solid var(--border);
+	border-radius:8px; padding:.35rem .6rem;
+}
+.sett-details-inner > summary { cursor:pointer; font-weight:600; color:var(--text-muted); }
+.sett-ol { margin:.4rem 0 .2rem 1.2rem; padding:0; color:var(--text-muted); font-size:.9rem; }
+.sett-ol li { margin:.25rem 0; }
+.sett-ol code {
+	background:rgba(127,127,127,.15); border-radius:4px;
+	padding:.05rem .3rem; font-size:.82rem;
+}

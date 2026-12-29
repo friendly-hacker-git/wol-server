@@ -1,0 +1,114 @@
+@charset "UTF-8";
+
+/* Made with Open Code (AI) for the world */
+
+/* ===================================================================================== */
+/*  SCREEN.RESPONSIVE.CSS                                                                */
+/*  ===================================================================================== */
+/*                                                                                       */
+/*  This file makes the website work well on ALL screen sizes:                           */
+/*  desktop computers, tablets and phones.                                               */
+/*                                                                                       */
+/*  HOW IT WORKS:                                                                        */
+/*  CSS "media queries" (the @media lines below) let you write rules that only activate  */
+/*  when the screen is narrower (or wider) than a certain width. For example:            */
+/*    "max-width: 480px" means "on screens that are at most 480 pixels wide (phones)".  */
+/*    "max-width: 740px" means "on screens up to 740px wide (tablets, small windows)".  */
+/*                                                                                       */
+/*  It is loaded through "base.layout.css" (see the @import inside that file).           */
+/*  ===================================================================================== */
+
+
+/* ------------------------------------------------------------------ */
+/*  TABLET + SMALL WINDOWS  (screens up to 740 or 768px wide)        */
+/* ------------------------------------------------------------------ */
+/*  On smaller screens large images would overflow (stick out of the  */
+/*  page). The rule below makes sure every image always fits inside   */
+/*  its parent container by shrinking it down automatically.          */
+/* ------------------------------------------------------------------ */
+@media (max-width: 740px), (max-width: 768px) {
+
+	/* Every image (and <figure> element) will never be wider than its */
+	/* parent, no matter what device is used.                          */
+	img {
+		max-width: 100%;
+		height: auto;
+	}
+
+}
+
+
+/* ------------------------------------------------------------------ */
+/*  MOBILE PHONES  (screens up to 480px wide)                        */
+/* ------------------------------------------------------------------ */
+/*  On a phone screen the three columns would be far too tiny to read. */
+/*  Instead, all three columns are stacked on top of each other so     */
+/*  the content fills the whole screen width.                         */
+/* ------------------------------------------------------------------ */
+@media (max-width: 480px) {
+
+	/* All columns in the page layout are set to "block" (one below     */
+	/* the other), no floating, full width. This only affects the main   */
+	/* page content, not separate element rows outside the layout.       */
+	.ym-column,
+	.ym-column .ym-col1,
+	.ym-column .ym-col2,
+	.ym-column .ym-col3 {
+		display: block !important;
+		float: none !important;
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+		width: 100% !important;
+	}
+
+	/* The content panel uses a bit less padding on small screens so the */
+	/* available width is used as well as possible.                      */
+	.ym-cbox { padding:1.25rem 1rem 2rem 1rem !important; }
+
+	/* On very small screens the header stacks: title on top, button    */
+	/* underneath.                                                       */
+	.page-header { flex-direction:column; align-items:flex-start; }
+
+	/* Device cards stack their name and button into one column.        */
+	.device-card { flex-direction:column; align-items:flex-start; }
+	.device-card input[type="submit"] { width:100%; }
+
+	/* The actions group (button + status) also stacks: the BUTTON on
+	   top, the status box underneath. The row gets a bit taller.        */
+	.device-actions {
+		flex-direction:column;
+		align-items:stretch;
+		width:100%;
+		gap:.5rem;
+	}
+	.device-actions .device-status { order:2; width:100%; justify-content:center; }
+	.device-actions form { order:1; }
+
+}
+
+
+/* ------------------------------------------------------------------ */
+/*  VERY SMALL PHONES  (screens up to 240px wide)                    */
+/* ------------------------------------------------------------------ */
+/*  If the screen is even smaller than a normal phone, the text is     */
+/*  reduced slightly so that the layout still fits.                    */
+/* ------------------------------------------------------------------ */
+@media (max-width: 240px) {
+
+	body {
+		font-size: smaller;
+	}
+
+}
+
+
+/* ====================================================================================== */
+/*  ADD YOUR OWN RESPONSIVE RULES:                                                       */
+/*  You can add new media queries below. For example:                                    */
+/*                                                                                       */
+/*  @media (max-width: 1024px) {                                                         */
+/*      .my-box { width: 100%; }                                                         */
+/*  }                                                                                    */
+/*                                                                                       */
+/*  Rules inside a @media block only activate when the screen is at the right size.      */
+/* ====================================================================================== */

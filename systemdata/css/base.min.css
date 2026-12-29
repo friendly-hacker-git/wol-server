@@ -1,0 +1,276 @@
+/* Made with Open Code (AI) for the world */
+
+/* ===================================================================================== */
+/*  BASE.MIN.CSS                                                                         */
+/*  ===================================================================================== */
+/*                                                                                       */
+/*  This file contains the core layout of the YAML template framework.                  */
+/*  It is needed by the website and is loaded automatically through                       */
+/*  "base.layout.css" (see the @import at the top of that file).                         */
+/*                                                                                       */
+/*  IMPORTANT - PLEASE READ BEFORE EDITING:                                              */
+/*  - You normally do NOT need to change anything in here. Your own styles belong in     */
+/*    "custom.css". Only touch this file if you really know what you are doing.           */
+/*                                                                                       */
+/*  It is loaded through "base.layout.css" (see the @import inside that file).           */
+/*                                                                                       */
+/*  ===================================================================================== */
+
+/* ------------------------------------------------------------------ */
+/*  1. GLOBAL BASE STYLES (applies to everything on every page)      */
+/* ------------------------------------------------------------------ */
+/*  The rules in this section give every page a clean, simple start:  */
+/*  no unnecessary spacing, readable text, helpful cursor symbols     */
+/*  and special handling for small helper classes such as "ym-clear-  */
+/*  fix" (used to stop floating elements from overlapping).            */
+@media all {
+
+	/* Reset: every element starts without margin or padding.          */
+	/* This makes spacing consistent across all browsers.               */
+	* { margin:0; padding:0; }
+
+	option { padding-left:.4em; }
+
+	select { padding:1px; }
+
+	/* Workaround for very old and outdated Internet Explorer versions. */
+	* html body * { overflow:visible; }
+
+	/* The page background is white and the text is black, read from    */
+	/* left to right.                                                   */
+	body { font-size:100%; background:#fff; color:#000; text-align:left; }
+
+	/* Remove the outline that some browsers draw around the target     */
+	/* element whenever the page is loaded using an anchor link.        */
+	div:target { outline:0 none; }
+
+	/* Modern HTML5 layout elements are displayed as normal blocks.     */
+	article, aside, details, figcaption, figure,
+	footer, header, hgroup, nav, section { display:block; }
+
+	/* Media elements (audio/video) are inline so they flow with text.  */
+	audio, canvas, video { display:inline-block; }
+	audio:not([controls]) { display:none; }
+
+	/* Anything marked with "hidden" is never shown.                    */
+	[hidden] { display:none; }
+
+	/* Search inputs use the native browser look.                       */
+	input[type="search"] { -webkit-appearance:textfield; }
+	input[type="search"]::-webkit-search-decoration { -webkit-appearance:none; }
+
+	/* Images and fieldsets get no border by default.                   */
+	fieldset, img { border:0 solid; }
+
+	/* Standard spacing for lists and description lists.                */
+	ul, ol, dl { margin:0 0 1em 1em; }
+	li { line-height:1.5em; margin-left:.8em; }
+
+	dt { font-weight:bold; }
+	dd { margin:0 0 1em .8em; }
+	blockquote { margin:0 0 1em .8em; }
+
+	/* Quotations use no quotation marks.                               */
+	q { quotes:none; }
+	blockquote:before, blockquote:after,
+	q:before, q:after { content:''; content:none; }
+
+	/* Tables collapse their borders into one line.                     */
+	table { border-collapse:collapse; border-spacing:0; }
+
+	/* Helper class "ym-clearfix": used after floating content to       */
+	/* stop the following content from wrapping around the floats.      */
+	.ym-clearfix:before { content:""; display:table; }
+	.ym-clearfix:after {
+		clear:both; content:".";
+		display:block; font-size:0; height:0; visibility:hidden;
+	}
+
+	/* Helper classes to contain floating content.                      */
+	.ym-contain-dt { display:table; width:100%; overflow:visible; }
+	.ym-contain-oh { overflow:hidden; width:100%; display:block; }
+	.ym-contain-fl { float:left; width:100%; }
+
+	/* Accessibility helpers: elements are moved far off-screen so      */
+	/* they stay invisible but still readable by screen readers.        */
+	.ym-skip, .ym-hideme {
+		position:absolute; top:-32768px; left:-32768px;
+	}
+	.ym-skip:focus, .ym-skip:active { position:static; top:0; left:0; }
+
+	/* Skip-link navigation (tab through to jump to the main content).  */
+	.ym-skiplinks {
+		position:absolute; top:0; left:-32768px;
+		z-index:1000; width:100%; margin:0; padding:0;
+		list-style-type:none;
+	}
+	.ym-skiplinks .ym-skip:focus,
+	.ym-skiplinks .ym-skip:active { left:32768px; outline:0 none; position:absolute; width:100%; }
+
+	/* ====================== */
+	/*  ADD YOUR OWN RULES:   */
+	/*  Add global (everywhere) styles here, e.g.:                      */
+	/*  body { background:#eee; }                                       */
+	/*  h1 { color:red; }                                               */
+	/* ====================== */
+}
+
+/* ------------------------------------------------------------------ */
+/*  2. COLUMN LAYOUT  (screen and projector only)                     */
+/* ------------------------------------------------------------------ */
+/*  These rules build the three-column layout used on normal screens.  */
+/*  The current pages use the columns "ym-column" and "ym-col3" plus   */
+/*  the inner box "ym-cbox". The widths here are the FRAMEWORK default */
+/*  (col1 = left side, col2 = right side, col3 = middle/main column).  */
+@media screen, projection {
+
+	/* The column wrapper is displayed as a table so all three columns  */
+	/* sit next to each other and are equally tall.                     */
+	.ym-column { display:table; width:100%; }
+
+	/* Left column (col1) and right column (col2) each take 20% width.  */
+	.ym-col1 { float:left; width:20%; }
+	.ym-col2 { float:right; width:20%; }
+
+	/* Middle column (col3) fills the remaining 60% between both.       */
+	.ym-col3 { width:auto; margin:0 20%; }
+
+	/* Inner padding used inside the columns.                           */
+	.ym-cbox { padding:0 10px; }
+	.ym-cbox-left  { padding:0 10px 0 0; }
+	.ym-cbox-right { padding:0 0 0 10px; }
+
+	/* Hide the clearing helper on modern browsers (no longer needed).  */
+	.ym-ie-clearing { display:none; }
+
+	/* "ym-grid": an alternative layout for a row of column-blocks.     */
+	.ym-grid {
+		display:table; width:100%; table-layout:fixed;
+		list-style-type:none;
+		padding-left:0; padding-right:0; margin-left:0; margin-right:0;
+	}
+
+	/* Left and right grid blocks.                                      */
+	.ym-gl { float:left; margin:0; }
+	.ym-gr { float:right; margin:0 0 0 -5px; }
+
+	/* Predefined grid column widths.                                   */
+	.ym-g20 { width:20%; }
+	.ym-g25 { width:25%; }
+	.ym-g33 { width:33.333%; }
+	.ym-g38 { width:38.2%; }
+	.ym-g40 { width:40%; }
+	.ym-g50 { width:50%; }
+	.ym-g60 { width:60%; }
+	.ym-g62 { width:61.8%; }
+	.ym-g66 { width:66.666%; }
+	.ym-g75 { width:75%; }
+	.ym-g80 { width:80%; }
+
+	/* Inner padding for grid boxes.                                    */
+	.ym-gbox { padding:0 10px; }
+	.ym-gbox-left  { padding:0 10px 0 0; }
+	.ym-gbox-right { padding:0 0 0 10px; }
+
+	/* "ym-equalize": makes all grid columns equally tall, regardless   */
+	/* of how much content each one contains.                           */
+	.ym-equalize { overflow:hidden; }
+	.ym-equalize > [class*="ym-g"] {
+		display:table-cell; float:none; margin:0; vertical-align:top;
+	}
+	.ym-equalize > [class*="ym-g"] > [class*="ym-gbox"] {
+		padding-bottom:10000px; margin-bottom:-10000px;
+	}
+
+	/* ====================== */
+	/*  ADD YOUR OWN RULES:   */
+	/*  Add extra column / page-width styles here, e.g.:                */
+	/*  .ym-col3 { background:#fff; }                                   */
+	/* ====================== */
+}
+
+/* ------------------------------------------------------------------ */
+/*  3. FORM STYLING  (screen only)                                    */
+/* ------------------------------------------------------------------ */
+/*  Extra styling helper classes for building fancy forms (class       */
+/*  "ym-form"), usable together with the stylesheet "gray-theme.css".  */
+/*  These rules are NOT used by the current pages, but are kept here   */
+/*  so they stay available if needed in the future.                     */
+@media all {
+
+	/* Keep the form and its fieldsets from overflowing.               */
+	.ym-form, .ym-form fieldset { overflow:hidden; }
+
+	/* Form rows are positioned relative so inner elements can be         */
+	/* moved around with absolute positioning.                            */
+	.ym-form div { position:relative; }
+	.ym-form label,
+	.ym-form .ym-message { position:relative; display:block; }
+	.ym-form .ym-fbox-check label { display:inline; }
+
+	/* Use a text cursor in text fields and a pointer on clickable       */
+	/* elements (checkboxes, radio buttons, selects, labels).              */
+	.ym-form input, .ym-form textarea { cursor:text; }
+	.ym-form input[type="checkbox"],
+	.ym-form input[type="radio"],
+	.ym-form select,
+	.ym-form label { cursor:pointer; }
+
+	.ym-form textarea { overflow:auto; }
+
+	/* Hidden inputs (e.g. anti-spam fields) are never shown.           */
+	.ym-form input[type=hidden] { display:none!important; }
+
+	/* Clear helper on every form row (before/after pseudo elements).     */
+	.ym-form .ym-fbox-text:before,
+	.ym-form .ym-fbox-select:before,
+	.ym-form .ym-fbox-check:before,
+	.ym-form .ym-fbox-button:before { content:""; display:table; }
+	.ym-form .ym-fbox-text:after,
+	.ym-form .ym-fbox-select:after,
+	.ym-form .ym-fbox-check:after,
+	.ym-form .ym-fbox-button:after {
+		clear:both; content:".";
+		display:block; font-size:0; height:0; visibility:hidden;
+	}
+
+	/* Standard width for form fields inside a "ym-form".               */
+	.ym-form select,
+	.ym-form input,
+	.ym-form textarea { display:block; position:relative; width:58.5%; }
+
+	/* Checkboxes and buttons are shown inline with auto width.         */
+	.ym-form .ym-fbox-check input { display:inline; width:auto; }
+	.ym-form .ym-fbox-button input { display:inline; overflow:visible; width:auto; }
+
+	.ym-form .ym-fbox-check input:focus,
+	.ym-form .ym-fbox-check input:hover,
+	.ym-form .ym-fbox-check input:active { border:0 none; }
+
+	/* Form layouts "ym-full" (full width) ...                            */
+	.ym-full .ym-fbox-select select,
+	.ym-full .ym-fbox-text input,
+	.ym-full .ym-fbox-text textarea { width:94.2%; margin-right:-3px; }
+	.ym-full .ym-fbox-select select { width:94.8%; }
+
+	/* ... and "ym-columnar" (label left, field right).                  */
+	.ym-columnar .ym-fbox-text label,
+	.ym-columnar .ym-fbox-select label { display:inline; float:left; width:30%; }
+	.ym-columnar .ym-fbox-check { position:relative; }
+	.ym-label { display:block; }
+	.ym-columnar .ym-fbox-check .ym-label { position:absolute; top:0; }
+	.ym-columnar .ym-fbox-check input,
+	.ym-columnar .ym-error .ym-message { margin-left:30%; }
+	.ym-columnar fieldset .ym-fbox-button,
+	fieldset.ym-columnar .ym-fbox-button { padding-left:30%; }
+	.ym-columnar .ym-fbox-select select,
+	.ym-columnar .ym-fbox-text input,
+	.ym-columnar .ym-fbox-text textarea { float:left; width:67.2%; margin-right:-3px; }
+	.ym-columnar .ym-fbox-select select { width:68.8%; }
+	.ym-fbox-select select { width:60%; }
+
+	/* ====================== */
+	/*  ADD YOUR OWN RULES:   */
+	/*  Add extra form styles here.                                     */
+	/* ====================== */
+}

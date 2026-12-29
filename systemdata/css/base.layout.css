@@ -1,0 +1,79 @@
+@charset "UTF-8";
+
+/* Made with Open Code (AI) for the world */
+
+/* ===================================================================================== */
+/*  BASE.LAYOUT.CSS                                                                      */
+/*  ===================================================================================== */
+/*                                                                                       */
+/*  This is the MAIN and ONLY file that your HTML pages load                             */
+/*  (one single <link> tag in the <head> of every page).                                 */
+/*  It does NOT contain any styles on its own. Instead, it loads                         */
+/*  ("imports") all other CSS files in a specific order.                                 */
+/*                                                                                       */
+/*  The order matters! Later files are loaded AFTER earlier ones, so                     */
+/*  rules further down can override rules further up.                                   */
+/*                                                                                       */
+/*  LOAD ORDER GRAPHIC:                                                                  */
+/*                                                                                       */
+/*     YOUR HTML PAGE                                                                    */
+/*          |                                                                            */
+/*          v  (contains only ONE <link> tag)                                            */
+/*                                                                                       */
+/*     base.layout.css   <-  this file                                                   */
+/*          |                                                                            */
+/*          |  (loads the 6 files below, in this order)                                  */
+/*          |                                                                            */
+/*          +------------->  1. base.min.css           framework base (YAML)             */
+/*          +------------->  2. screen.basemod.css     background, columns, themes       */
+/*          +------------->  3. screen.content.css     fonts, headings, text             */
+/*          +------------->  4. my-design-general.css  THE SHARED DESIGN (never edit)    */
+/*          +------------->  5. custom.css             YOUR OWN styles (edit)            */
+/*          +------------->  6. screen.responsive.css  phones + small screens            */
+/*                                                                                       */
+/*     The order matters: files further down are loaded later                            */
+/*     and can override the rules of the files above them.                               */
+/*                                                                                       */
+/*     "my-design-general.css" is the same file in every project of this                 */
+/*     project family (public, private, template, favicon tool). It holds the            */
+/*     shared look and is copied byte-for-byte into each project. Changes to it           */
+/*     have to be copied back to ALL projects. "custom.css" may overrule it               */
+/*     when a project needs its own look.                                                */
+/*                                                                                       */
+/*  If you ever add a new CSS file of your own (e.g. my-styles.css), simply add a       */
+/*  new @import line for it below, AFTER the "Add your own" comment.                     */
+/*      @import url(my-styles.css);                                                      */
+/*  ===================================================================================== */
+
+/* Import 1: Core layout (must be loaded first) */
+@import url(base.min.css);
+
+/* Import 2: Basic page appearance (background, column sizes, themes, noscript box) */
+@import url(screen.basemod.css);
+
+/* Import 3: Text and heading styles (typography) */
+@import url(screen.content.css);
+
+/* Import 4: THE SHARED DESIGN – this file is identical in every project, never edit it here */
+@import url(my-design-general.css);
+
+/* Import 5: YOUR OWN styles – edit custom.css for your personal changes */
+@import url(custom.css);
+
+/* Import 6: Responsive rules – must stay AFTER custom.css so it can override it */
+@import url(screen.responsive.css);
+
+/* ====================================================================================== */
+/*  ADD YOUR OWN STYLESHEET:                                                             */
+/*  To add a new stylesheet of your own, add one new line here:                         */
+/*    @import url(my-styles.css);                                                        */
+/*  Make sure your new file lives in the same folder (systemdata/css/) and is            */
+/*  imported with the "all" media type if you want it on screen, e.g.:                    */
+/*    @import url(my-styles.css) all;                                                     */
+/* ====================================================================================== */
+
+/* Import 7 (public project ONLY): the settings page styles.
+   settings.css lives only in this project – the other projects of the
+   family have no settings page and therefore no settings.css file.
+   Their base.layout.css ends here (after import 6). */
+@import url(settings.css);

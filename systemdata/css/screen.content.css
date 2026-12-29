@@ -1,0 +1,127 @@
+@charset "UTF-8";
+
+/* Made with Open Code (AI) for the world */
+/* ===================================================================================== */
+/*  SCREEN.CONTENT.CSS                                                                   */
+/*  ===================================================================================== */
+/*                                                                                       */
+/*  This file controls all TEXT STYLING across the site:                                 */
+/*  • Which font is used and how big the text is                                        */
+/*  • Headings (h1 through h6)                                                          */
+/*  • Paragraph spacing                                                                */
+/*  • Bold text                                                                        */
+/*                                                                                       */
+/*  It is loaded through "base.layout.css" (see the @import inside that file).           */
+/*  ===================================================================================== */
+
+/* ===================================================================================== */
+/*  FONT AND TEXT SIZE  (applies to every page)                                         */
+/*  ===================================================================================== */
+/*  These rules make sure all text on the site looks consistent. Every element starts    */
+/*  with the same base size (16px), and then each heading, paragraph, etc. is scaled    */
+/*  relative to that. The measurement unit "em" means "relative to the parent element".  */
+/*  For example: 1.5em = 1.5 times the size of the parent text.                         */
+/*  ===================================================================================== */
+
+@media all
+{
+
+	/* Every HTML element's font size is reset to 100% (= 16 pixels). This makes the   */
+	/* spacing in em-units work predictably.                                             */
+	html * { font-size:100.01%; }
+
+	/* The body (the visible page) uses a clean sans-serif font. 87.5% = 14px, which   */
+	/* is a comfortable reading size. The text color #444 (dark grey) is easy on the     */
+	/* eyes. The "-webkit-text-size-adjust" stops mobile browsers from enlarging the     */
+	/* text against the user's will.                                                     */
+	body {
+		font-family: Arial, Helvetica;
+		font-size:87.50%;     /* = 14px when the base is 16px */
+		color: var(--text);
+		-webkit-text-size-adjust:100%;
+	}
+
+
+	/* --- Headings (h1 to h6) -------------------------------------------------------- */
+	/* Headings are the most important text elements (page titles, sections, etc.).     */
+	/* They all use the same clean font but differ in size: h1 is biggest, h6 smallest. */
+	/* The "margin" values create some space above each heading.                        */
+	/* The heading colour uses the "--heading" theme variable, so it changes            */
+	/* automatically between Dark and Light.                                             */
+
+	h1,h2,h3,h4,h5,h6 {
+		font-family: Arial, Helvetica;
+		font-weight: 400;
+		color: var(--heading);
+		margin:0;
+	}
+
+	h1 {
+		font-size:350%;            /* biggest title: 3.5x the body text size */
+		line-height: 0.8571em;     /* controls the height of one line of text */
+		margin: 0.4286em 0 0;
+	}
+
+	h2 {
+		font-size:250%;
+		line-height: 1.2em;
+		margin: 0.6em 0 0 0;
+	}
+
+	h3 {
+		font-size:175%;
+		line-height: 0.8571em;
+		margin:0.8571em 0 0 0;
+	}
+
+	h4 {
+		font-size:133.33%;
+		line-height: 1.125em;
+		margin:1.125em 0 0 0;
+	}
+
+	h5 {
+		font-size:116.67%;
+		line-height: 1.2857em;
+		margin: 1.2857em 0 0 0;
+	}
+
+	h6 {
+		font-weight: bold;
+		font-size:100%;
+		line-height: 1.5em;
+		margin: 1.5em 0 0 0;
+	}
+
+
+	/* --- Paragraphs ----------------------------------------------------------------- */
+	/* A small gap appears before each paragraph (margin-top: 1.5em) so they are easy   */
+	/* to read. The line-height (1.5em) makes sure lines inside a paragraph have enough */
+	/* space between them.                                                              */
+
+	p {
+		font-size:1em;
+		line-height:1.5em;
+		margin: 1.5em 0 0 0;
+	}
+
+
+	/* --- Bold text ------------------------------------------------------------------ */
+	/* Both <strong> and <b> tags make text bold. The link styling (blue, underlined)    */
+	/* is handled in "custom.css".                                                       */
+
+	strong, b { font-weight:bold; }
+
+
+	/* ====================================================================================== */
+	/*  ADD YOUR OWN RULES:                                                                  */
+	/*  Add new text styles below this line. For example:                                     */
+	/*                                                                                       */
+	/*    .intro { font-size: 1.2em; font-style: italic; }                                   */
+	/*    .small { font-size: 0.85em; color: #888; }                                         */
+	/*    h1 { color: #5D3318; }   /* change heading color */                                */
+	/*                                                                                       */
+	/*  Everything you write inside this @media all block will apply on screen AND on paper. */
+	/* ====================================================================================== */
+
+}

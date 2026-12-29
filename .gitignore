@@ -1,0 +1,10 @@
+NOTES.md
+Commit-Infos/
+__pycache__/
+*.pyc
+target/
+.flatpak-builder/
+flatpak/build/
+flatpak/repo/
+node_modules/
+.DS_Store

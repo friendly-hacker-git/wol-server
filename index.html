@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> </title>
+  <!-- Made with Open Code (AI) for the world -->
+  <!-- This is a redirect page. The actual status page is in the "WoL/" subdirectory. -->
+  <!-- This modular structure allows combining multiple projects. Users can replace this -->
+  <!-- redirect with their own overview page or modify the redirect target as needed. -->
+  <meta http-equiv="refresh" content="0; url=WoL/">
+  <link rel="canonical" href="WoL/">
+  <!-- Load standard design -->
+  <link rel="stylesheet" href="systemdata/css/base.layout.css?v=23" type="text/css" media="all" />
+  <script type="text/javascript">
+    (function(){
+      var theme = localStorage.getItem('theme');
+      if (!theme) {
+        theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body class="no-js tmpl-index html-default layout-1col_3 lang-en page-status">
+  <script type="text/javascript">document.body.className=(document.body.className.replace(/(\s|^)no-js(\s|$)/, '$1$2') + ' js').replace(/^\s+|\s+$/g, "");</script>
+  <a id="top" class="skiplink-anchor"></a>
+  <noscript class="jswarn-global jsremove">
+    <div>
+      <strong>JavaScript appears to be disabled in your browser.</strong><br />You must enable JavaScript in your browser to use all features of this website.
+    </div>
+  </noscript>
+  <div class="ym-column">
+  <div class="ym-col3" role="main">
+  <div class="ym-cbox ym-clearfix">
+  <div class="ym-contain-fl">
+    <a id="content" name="content" class="skiplink-anchor"></a>
+    <header class="page-header status-header">
+      <h1 class="page-title status-title">Gerätestatus</h1>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color scheme">
+          <img class="theme-icon theme-moon" src="systemdata/images/Buttons_etc/moon.svg" alt="" />
+          <img class="theme-icon theme-sun"  src="systemdata/images/Buttons_etc/sun.svg"  alt="" />
+        </button>
+      </div>
+    </header>
+    <div class="item-page status-page">
+      <p class="status-line">Loading … <a href="WoL/">Click here if nothing happens within 5 seconds.</a></p>
+      <footer class="page-footer status-footer">
+        Made with Open Code (AI) for the world
+      </footer>
+    </div>
+  </div>
+  </div>
+  </div>
+    <!-- IE6 and IE7 column clearing to simulate equal height -->
+    <div class="ym-ie-clearing">&nbsp;</div>
+    </div>
+  </div>
+  </div>
+  <script type="text/javascript">
+    (function(){
+      var btn = document.getElementById('theme-toggle');
+      btn.addEventListener('click', function(){
+        var html = document.documentElement;
+        var next = (html.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      });
+    })();
+  </script>
+</body>
+</html>

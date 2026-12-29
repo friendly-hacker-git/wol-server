@@ -1,0 +1,579 @@
+@charset "UTF-8";
+
+/* Made with Open Code (AI) for the world */
+
+/* ===================================================================================== */
+/*  MY-DESIGN-GENERAL.CSS                                                                 */
+/*  ===================================================================================== */
+/*                                                                                       */
+/*  This file is the SHARED DESIGN SYSTEM of the WoL project family.                     */
+/*  It contains every rule that is IDENTICAL in all projects:                            */
+/*    • the links, the page header and the theme switch,                                */
+/*    • the buttons, the device cards and their status boxes,                           */
+/*    • the login overlay, the modals and the big status circle.                         */
+/*                                                                                       */
+/*  This file is copied BYTE-FOR-BYTE into every project (public, private,               */
+/*  template, favicon tool). NEVER change it in only one project.                        */
+/*  When you want to change a shared look, edit this file and copy it                     */
+/*  to all four projects again.                                                          */
+/*                                                                                       */
+/*  Rules that belong to ONE project only (e.g. the navigation tiles of the              */
+/*  private start page) live in that project's own "custom.css" – never here.            */
+/*                                                                                       */
+/*  It is loaded through "base.layout.css" (see the @import inside that file),           */
+/*  BEFORE "custom.css". So a project may overrule a shared rule in its own              */
+/*  custom.css when it needs a different look.                                            */
+/*  ===================================================================================== */
+
+/* ===================================================================================== */
+/*  LINKS                                                                                */
+/*  ===================================================================================== */
+/*  A link has four different states. They are kept as four separate rules so you       */
+/*  can change each one individually. The colour uses the "--accent" theme variable.     */
+
+/* :link = a link the visitor has never clicked on. */
+a:link {
+    color: var(--accent);
+    background-color: transparent;
+    text-decoration: underline;
+}
+
+/* :visited = a link the visitor has already opened in the past. */
+a:visited {
+    color: var(--accent);
+    background-color: transparent;
+    text-decoration: underline;
+}
+
+/* :hover = the mouse cursor is currently hovering over the link. */
+a:hover {
+    color: var(--accent);
+    background-color: transparent;
+    text-decoration: underline;
+}
+
+/* :active = the link is being pressed/clicked right now. */
+a:active {
+    color: var(--accent);
+    background-color: transparent;
+    text-decoration: underline;
+}
+
+/* ===================================================================================== */
+/*  PAGE HEADER + THEME SWITCH                                                           */
+/*  ===================================================================================== */
+/*  At the very top of every page there is a small header bar.                           */
+
+.page-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    flex-wrap:wrap;
+    margin-bottom:1.75rem;
+    padding-bottom:1rem;
+    border-bottom:1px solid var(--border);
+}
+
+/* The clickable button that switches between Dark and Light.                       */
+/* The button shows an icon instead of text:                                        */
+/*   • A MOON while the page is in the dark theme (standard)                        */
+/*   • A SUN while the page is in the light theme                                   */
+/* The icons are two little SVG files that live in                                 */
+/* "systemdata/images/Buttons_etc/" (sun.svg and moon.svg).                         */
+
+.theme-toggle {
+    cursor:pointer;
+    border:1px solid var(--border);
+    background:var(--surface-2);
+    color:var(--text);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:40px;
+    padding:0;
+    border-radius:8px;
+    transition: background .15s ease, border-color .15s ease;
+}
+.theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Both icons are 18x18 pixels inside the button. */
+.theme-toggle .theme-icon {
+    width:18px;
+    height:18px;
+    display:block;
+}
+
+/* The sunrise icons are drawn BLACK. On the dark theme we have to flip them to      */
+/* white ("invert"), otherwise we could not see them. */
+.theme-toggle .theme-icon { filter: invert(1); }
+
+/* In the light theme the icons stay black (no filter). */
+html[data-theme='light'] .theme-toggle .theme-icon { filter: none; }
+
+/* Dark theme (default): show the MOON, hide the SUN. */
+.theme-toggle .theme-sun { display:none; }
+
+/* Light theme: show the SUN, hide the MOON. */
+html[data-theme='light'] .theme-toggle .theme-moon { display:none; }
+html[data-theme='light'] .theme-toggle .theme-sun  { display:block; }
+
+/* ===================================================================================== */
+/*  PAGE TITLES                                                                          */
+/*  ===================================================================================== */
+/*  The big title at the top of the content.                                             */
+
+.page-title {
+    font-size:1.9rem;
+    font-weight:700;
+    margin:0 0 .25rem 0;
+    color: var(--heading);
+}
+
+/* ===================================================================================== */
+/*  BUTTONS (submit inputs)                                                              */
+/*  ===================================================================================== */
+/*  The submit button of the login form gets its look here.                             */
+
+input[type="submit"] {
+    cursor:pointer;
+    font-family: inherit;
+    font-size:1rem;
+    font-weight:600;
+    color: var(--accent-text) !important;
+    background: var(--accent) !important;
+    border:1px solid transparent !important;
+    border-radius:8px;
+    padding:.6rem 1.4rem;
+    height:auto !important;
+    transition: filter .12s ease, transform .12s ease;
+}
+input[type="submit"]:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+input[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* ===================================================================================== */
+/*  PAGE FOOTER                                                                          */
+/*  ===================================================================================== */
+/*  Small, unobtrusive line at the bottom of every page.                                 */
+
+.page-footer {
+    margin-top:3rem;
+    padding-top:1.25rem;
+    border-top:1px solid var(--border);
+    text-align:center;
+    font-size:.85rem;
+    color: var(--text-muted);
+}
+
+/* ===================================================================================== */
+/*  LOGIN OVERLAY (real PHP login)                                                       */
+/*  ===================================================================================== */
+/*  The full-screen cover that asks for the credentials.                                */
+
+.login-overlay {
+    position:fixed;
+    top:0; left:0; right:0; bottom:0;
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: var(--bg);
+    padding:1rem;
+}
+
+/* The card on top of the cover, asking for the credentials. */
+.login-box {
+    width:100%;
+    max-width:320px;
+    background: var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:2rem 2rem 1.75rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+.login-title {
+    font-size:1.15rem;
+    font-weight:600;
+    letter-spacing:.03em;
+    color: var(--heading);
+    margin-bottom:1.5rem;
+}
+
+.login-label {
+    display:block;
+    font-size:.85rem;
+    color: var(--text-muted);
+    margin:0 0 .3rem 0;
+}
+
+.login-input {
+    width:100%;
+    box-sizing:border-box;
+    padding:.6rem .8rem;
+    margin-bottom:1rem;
+    font-size:1rem;
+    font-family:inherit;
+    color: var(--text);
+    background: var(--surface-3);
+    border:1px solid var(--border);
+    border-radius:8px;
+}
+.login-input:focus {
+    outline:none;
+    border-color: var(--accent);
+}
+
+.login-box input[type="submit"] {
+    width:100%;
+    margin-top:.5rem;
+}
+
+.login-error {
+    color: var(--danger);
+    font-size:.9rem;
+    margin:0 0 .75rem 0;
+}
+
+/* ===================================================================================== */
+/*  CONFIRMATION DIALOG ("really shut down?")                                            */
+/*  ===================================================================================== */
+/*  A small dialog in the middle of the screen, over a dimmed cover. It is
+     used by every project before the shutdown command is sent via SSH. */
+
+/* The dimmed cover behind the dialog. */
+.modal-overlay {
+    position:fixed;
+    top:0; left:0; right:0; bottom:0;
+    z-index:9998;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,0,.55);
+    padding:1rem;
+}
+/* Without this rule the "display:flex" above would override the
+   "hidden" attribute ("display:none"). */
+.modal-overlay[hidden] { display:none; }
+
+/* The card in the middle. */
+.modal-box {
+    width:100%;
+    max-width:340px;
+    background: var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:1.5rem 1.5rem 1.25rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+}
+
+.modal-title {
+    margin:0 0 1rem 0;
+    font-size:1.15rem;
+    font-weight:600;
+    color: var(--heading);
+}
+
+/* Button row at the bottom of the dialog. */
+.modal-actions {
+    display:flex;
+    gap:.75rem;
+    margin-top:.5rem;
+}
+.modal-actions input[type="button"] {
+    flex:1;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:.95rem;
+    font-weight:600;
+    padding:.6rem 1rem;
+    border-radius:8px;
+    border:1px solid var(--border);
+    background:var(--surface-3);
+    color:var(--text);
+}
+.modal-actions input[type="button"]:hover {
+    border-color: var(--accent);
+}
+
+/* The question text ("..." really shut down?). */
+.modal-text {
+    margin:0 0 1rem 0;
+    font-size:.95rem;
+    color: var(--text-muted);
+}
+
+/* The cancel button of the dialog: red frame and red text; while hovering
+   or clicking it turns solid red with white text. (The confirm button –
+   the one that really shuts down or restarts – is green: see .ok below.) */
+.modal-actions input[type="button"].danger {
+    border-color: var(--danger);
+    color: var(--danger);
+    transition: background .15s ease, color .15s ease;
+}
+.modal-actions input[type="button"].danger:hover,
+.modal-actions input[type="button"].danger:focus-visible,
+.modal-actions input[type="button"].danger:active {
+    background: var(--danger);
+    color:#ffffff;
+}
+
+/* The success button of the dialog (the one that really shuts down or
+   restarts). Green frame and green text; while hovering or clicking it
+   turns solid green with white text. */
+.modal-actions input[type="button"].ok {
+    border-color:#2cc05a;
+    color:#2cc05a;
+    transition: background .15s ease, color .15s ease;
+}
+.modal-actions input[type="button"].ok:hover,
+.modal-actions input[type="button"].ok:focus-visible,
+.modal-actions input[type="button"].ok:active {
+    background:#2cc05a;
+    color:#ffffff;
+}
+
+/* ===================================================================================== */
+/*  DEVICE CARDS (used by the private WoL page and the multi-device view)                */
+/*  ===================================================================================== */
+/*  Each device sits in its own card: the name on the left, the status box and           */
+/*  the start button on the right.                                                       */
+
+.device-card {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    flex-wrap:wrap;
+    background: var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:1rem 1.25rem;
+    margin-bottom:1rem;
+    transition: border-color .12s ease;
+}
+.device-card:hover { border-color: var(--accent); }
+
+/* The device name (the <h3> inside the card). */
+.device-name {
+    margin:0 !important;
+    font-size:1.15rem;
+    font-weight:600;
+    color: var(--heading);
+}
+
+/* ----- Status box (left of the start button) ----- */
+
+/* Shows the current status of a device ("offline", "waiting for response",
+   "woken", "online"). The little dot on the left changes its colour with
+   the status. The script updates box and button every 5 seconds. */
+.device-status {
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    height:40px;
+    box-sizing:border-box;
+    padding:0 .8rem;
+    background:transparent;
+    border:1px dashed var(--border);
+    border-radius:8px;
+    font-size:.9rem;
+    color: var(--text-muted);
+    white-space:nowrap;
+}
+
+/* The button + status are wrapped in ".device-actions" so they stay
+   together as one group on the right side of the row. On phones they
+   stack: button on top, status underneath (see screen.responsive.css). */
+.device-actions {
+    display:flex;
+    align-items:center;
+    gap:.75rem;
+}
+
+/* ===================================================================================== */
+/*  STATUS PAGE (the big status circle)                                                  */
+/*  ===================================================================================== */
+/*  The public status page (index.php) and the template status page show a big          */
+/*  circle that displays the device state and works as the start button.                 */
+
+.status-page {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* Title "Device state": underlined, centered, bold. */
+.status-title {
+    text-align:center;
+    text-decoration:underline;
+    font-size:1.9rem;
+    font-weight:700;
+    margin:0 0 2.25rem 0;
+    color: var(--heading);
+}
+
+/* ----- Large status circle ----- */
+
+/* The whole circle is the start button. */
+/* "overflow:hidden" is important: the status ring is a rotating SQUARE
+   with a circular mask, so its invisible corner bounding box grows beyond
+   the circle while it spins and would make the page scroll sideways on
+   phones, although nothing visible sticks out. Clipping at the circle
+   removes that false overflow (nothing visible is cut off). */
+.big-circle {
+    position:relative;
+    width:300px;
+    height:300px;
+    margin:0 auto;
+    border-radius:50%;
+    overflow:hidden;
+    cursor:pointer;
+}
+.big-circle:hover {
+    filter:brightness(1.06);
+}
+
+/* The ring is the outer 18-pixel edge of the circle (it is cut out of the
+   disc via a mask). Size and color depend on the state. */
+.big-ring {
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    border-radius:50%;
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 18px), #000 calc(100% - 17px));
+            mask:radial-gradient(farthest-side, transparent calc(100% - 18px), #000 calc(100% - 17px));
+}
+
+/* The dark disc in the middle with the status text. */
+.big-core {
+    position:absolute;
+    top:18px; left:18px; right:18px; bottom:18px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-size:1.6rem;
+    font-weight:700;
+    background: var(--surface-2);
+    border:1px solid var(--border);
+    color: var(--text-muted);
+}
+
+/* Ring states:
+   - running (online):  green,  solid ring.
+   - offline:           red,    pulsing ring (grows/shrinks).
+   - waiting:           orange, spinning ring with gaps.
+   - pinged:            yellow, spinning ring with gaps.
+   - redirected:        gray,   spinning ring with gaps (a device that
+                        is NOT WoL-capable but started via web UI/URL). */
+.big-ring.st-online  { background:#2cc05a; }
+.big-ring.st-offline { background:#c23b3b; animation:pulse-ring 1.5s ease-in-out infinite; }
+.big-ring.st-waiting {
+    background:conic-gradient(from 0deg,
+        #f97316 0deg 144deg, transparent 144deg 180deg,
+        #f97316 180deg 324deg, transparent 324deg 360deg);
+    animation:ring-spin 1.6s linear infinite;
+}
+.big-ring.st-pinged {
+    background:conic-gradient(from 0deg,
+        #f5b50a 0deg 144deg, transparent 144deg 180deg,
+        #f5b50a 180deg 324deg, transparent 324deg 360deg);
+    animation:ring-spin 1.6s linear infinite;
+}
+.big-ring.st-redirected {
+    background:conic-gradient(from 0deg,
+        #9aa3ad 0deg 144deg, transparent 144deg 180deg,
+        #9aa3ad 180deg 324deg, transparent 324deg 360deg);
+    animation:ring-spin 1.6s linear infinite;
+}
+
+/* Text color inside the circle per state. */
+.big-core.st-online  { color:#2cc05a; }
+.big-core.st-offline { color:#c23b3b; }
+.big-core.st-waiting { color:#f97316; }
+.big-core.st-pinged  { color:#f5b50a; }
+.big-core.st-redirected { color:#9aa3ad; }
+
+/* Animations for the ring. */
+@keyframes ring-spin {
+    from { transform:rotate(0deg); }
+    to   { transform:rotate(360deg); }
+}
+@keyframes pulse-ring {
+    0%, 100% { transform:scale(1); }
+    50%      { transform:scale(1.08); }
+}
+
+/* Status row: text in default color, next to it a small colored button that
+   shows the state. Spacing below, then the circle. */
+.status-row {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.75rem;
+    margin:0 0 4rem 0;
+}
+.status-line {
+    font-size:2.5rem;
+    font-weight:700;
+    margin:0;
+    color: var(--heading);
+}
+
+/* Center the status page footer. */
+.status-footer {
+    text-align:center;
+    margin-top:2.5rem;
+}
+
+/* Status page header: title centered, logout button left, theme toggle right. */
+.status-header {
+    position:relative;
+    justify-content:center;
+}
+.status-header .status-title {
+    flex:1;
+    margin:0;
+    text-align:center;
+}
+
+/* Logout button: left in the header, gray background, rounded corners,
+   arrow pointing left in front of the text. */
+.status-header .logout-btn {
+    position:absolute;
+    left:0;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+a.logout-btn {
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    padding:.55rem 1.1rem;
+    background:#909090;
+    border:1px solid #7a7a7a;
+    border-radius:8px;
+    color:#111111;
+    text-decoration:none;
+    font-size:.9rem;
+    font-weight:600;
+    line-height:1;
+    transition: background .15s ease, border-color .15s ease;
+}
+a.logout-btn:hover {
+    background:#7d7d7d;
+    border-color:#6b6b6b;
+    color:#111111;
+    text-decoration:none;
+}

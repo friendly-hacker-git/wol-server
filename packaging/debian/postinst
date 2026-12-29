@@ -1,0 +1,12 @@
+#!/bin/sh
+# Made with Open Code (AI) for the world
+set -e
+
+if [ -r /usr/share/wol-server/package-common.sh ]; then
+    . /usr/share/wol-server/package-common.sh
+    wp_after_install
+else
+    echo "WoL: WARNING: package helper is missing." >&2
+fi
+
+exit 0

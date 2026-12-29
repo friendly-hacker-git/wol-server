@@ -1,0 +1,43 @@
+%pre
+# Made with Open Code (AI) for the world
+systemctl stop wol-server.service >/dev/null 2>&1 || true
+install -d -m 0755 /etc/wol-server
+if [ -d /opt/wol-server/WoL/settings ]; then
+    for file in php-auth-config.php server-config.php translation-config.php device_config.php; do
+        src="/opt/wol-server/WoL/settings/$file"
+        if [ -f "$src" ] && [ ! -L "$src" ]; then
+            if [ ! -e "/etc/wol-server/$file" ]; then
+                cp -a "$src" "/etc/wol-server/$file"
+            fi
+            rm -f "$src"
+        fi
+    done
+fi
+if [ -d /opt/wol-server/data ] && [ ! -L /opt/wol-server/data ]; then
+    install -d -m 0700 /var/lib/wol-server
+    cp -a /opt/wol-server/data/. /var/lib/wol-server/
+    rm -rf /opt/wol-server/data
+fi
+
+%post
+# Made with Open Code (AI) for the world
+if [ -r /usr/share/wol-server/package-common.sh ]; then
+    . /usr/share/wol-server/package-common.sh
+    wp_after_install
+else
+    echo "WoL: WARNING: package helper is missing." >&2
+fi
+exit 0
+
+%preun
+# Made with Open Code (AI) for the world
+systemctl stop wol-server.service >/dev/null 2>&1 || true
+if [ "$1" -eq 0 ]; then
+    systemctl disable wol-server.service >/dev/null 2>&1 || true
+fi
+exit 0
+
+%postun
+# Made with Open Code (AI) for the world
+systemctl daemon-reload >/dev/null 2>&1 || true
+exit 0

@@ -1,0 +1,187 @@
+@charset "UTF-8";
+
+/* Made with Open Code (AI) for the world */
+
+/* ===================================================================================== */
+/*  SCREEN.BASEMOD.CSS                                                                   */
+/*  ===================================================================================== */
+/*                                                                                       */
+/*  This file sets up the basic look of every page:                                      */
+/*  • The Dark / Light theme colours (stored in CSS variables)                            */
+/*  • Page background and the full-width content panel                                    */
+/*  • The width of the main middle column (ym-col3)                                       */
+/*  • The "noscript" warning box (shown when the visitor has JavaScript turned off)      */
+/*  • The "skiplink-anchor" helper (invisible link targets used for accessibility)       */
+/*                                                                                       */
+/*  It is loaded through "base.layout.css" (see the @import inside that file).           */
+/*  ===================================================================================== */
+
+
+/* ===================================================================================== */
+/*  GENERAL APPEARANCE  (page background, spacing and column layout)                     */
+/*  ===================================================================================== */
+/*  These styles define the page background, body spacing and column layout.              */
+/*  All new styles can be added below inside this @media screen block.                    */
+/*  ===================================================================================== */
+@media screen
+{
+
+	/* ========================================================================== */
+	/*  THEME COLORS (Dark and Light)                                             */
+	/*  ========================================================================== */
+	/*  This page can switch between a DARK theme (default) and a LIGHT theme.    */
+	/*  All colors are stored in "variables" (--name). Everywhere below, the     */
+	/*  keyword "var(--name)" is used instead of a fixed color value.            */
+	/*                                                                           */
+	/*  The DARK values are written on "html" and are therefore the DEFAULT.     */
+	/*  The LIGHT values are written on "html[data-theme='light']" and are only  */
+	/*  used when the visitor clicks the theme switch button.                    */
+	/*                                                                           */
+	/*  To change a color, just edit the number behind a variable name.         */
+	/* ========================================================================== */
+
+	/* --- DARK theme (default) -------------------------------------------------- */
+	html {
+		--bg:          #0b0e14;   /* whole page background                       */
+		--bg-glow:     #121623;   /* subtle colour glow behind the content       */
+		--surface:     #151a26;   /* main content panel                          */
+		--surface-2:   #1c2233;   /* cards / tiles inside the panel              */
+		--surface-3:   #252d42;   /* hover state of a card / tile                */
+		--border:      #2b3448;   /* thin lines between elements                 */
+		--text:        #dfe6f1;   /* normal text                                 */
+		--text-muted:  #8d98ab;   /* small / dimmed text                         */
+		--heading:     #f2f6fc;   /* headings (h1 - h6)                          */
+		--accent:      #4da3ff;   /* links, focus, highlights (blue)             */
+		--accent-soft: #1d3a5f;   /* soft accent background (buttons, tiles)     */
+		--accent-text: #0b0e14;   /* text placed ON TOP of accent-coloured boxes  */
+		--danger:      #ff6b6b;   /* warnings / danger messages                  */
+		--danger-soft: #3a2026;   /* warning box background                      */
+		/* The root element ALSO gets the page colour – otherwise the browser may   */
+		/* keep white edges around the body background (background does not fill   */
+		/* the whole screen). This guarantees the canvas is always fully theamed.  */
+		background-color: var(--bg);
+	}
+
+	/* --- LIGHT theme (used only after clicking the theme switch) ------------- */
+	html[data-theme='light'] {
+		--bg:          #eef1f7;
+		--bg-glow:     #e2e7f1;
+		--surface:     #ffffff;
+		--surface-2:   #f6f8fc;
+		--surface-3:   #eef2f9;
+		--border:      #d7dee9;
+		--text:        #1d2430;
+		--text-muted:  #5f6b7a;
+		--heading:     #10131a;
+		--accent:      #0969da;
+		--accent-soft: #d6e6ff;
+		--accent-text: #062a55;
+		--danger:      #cf222e;
+		--danger-soft: #fff0f1;
+		/* See above: the root element also gets the page colour. */
+		background-color: var(--bg);
+	}
+
+
+	/* --- Page background and padding ------------------------------------------------ */
+	/* Full-height scroll bar so the page always looks the same on every screen.       */
+	body { overflow-y:scroll; }
+
+	/* The page background uses the "--bg" theme variable, so it changes automatically   */
+	/* when the visitor switches between Dark and Light. The page fills the whole       */
+	/* screen (no extra margin at the top/bottom any more).                             */
+	body {
+		background: var(--bg);
+		background-image: radial-gradient(circle at 50% -10%, var(--bg-glow), var(--bg) 60%);
+		background-attachment: fixed;
+		color: var(--text);
+	}
+
+
+	/* --- Main column (ym-col3): full width on big screens ------------------- */
+	/* The old layout left big empty margins on the left and right. Now the     */
+	/* content uses the full width of the screen. On very wide monitors it is   */
+	/* capped at a max width so lines of text stay easy to read, and the whole  */
+	/* panel is centred.                                                        */
+	.ym-column { display:block; width:100%; }
+	/* "border-box" is important: "width:100%" PLUS horizontal padding would
+	   otherwise make the column wider than the screen (the page would get a
+	   horizontal scrollbar, especially on phones).                              */
+	.ym-col3 {
+		display:block;
+		width:100%;
+		max-width:1400px;
+		margin:0 auto;
+		padding:1.5rem 1rem 2.5rem 1rem;
+		box-sizing:border-box;
+	}
+
+	/* The content panel itself: a rounded card sitting on the page background. */
+	.ym-cbox {
+		background: var(--surface);
+		border:1px solid var(--border);
+		border-radius:14px;
+		padding:1.75rem 2rem 2.5rem 2rem;
+		box-shadow: 0 10px 40px rgba(0,0,0,.35);
+		min-height:60vh;
+	}
+
+
+	/* --- "noscript" warning box ------------------------------------------------------ */
+	/* The HTML contains a <noscript> block. This box is only shown if the visitor has   */
+	/* JavaScript turned OFF (which would break most interactive features).              */
+	noscript {
+		display:block;
+		overflow:hidden;
+		width:auto;
+	}
+
+	/* The inner box inside the warning message.                                        */
+	noscript div {
+		padding:5px 7px;
+		border:3px solid var(--danger);
+		margin:0 0 1em 0;
+		background:#ffe4e4;
+	}
+
+	/* The specific warning class ".jswarn-global" gets a more prominent look.           */
+	noscript.jswarn-global div {
+		background: var(--danger-soft);
+		color: var(--danger);
+		margin:0; border:0;
+		border-top:6px solid var(--danger);
+		border-bottom:6px solid var(--danger);
+	}
+
+
+	/* --- Skip-link anchor (accessibility helper) ------------------------------------- */
+	/* Some users navigate websites using the TAB key on their keyboard. To help them,   */
+	/* the page contains invisible link targets (<a id="top" class="skiplink-anchor">)  */
+	/* at the very top. They are placed far off-screen using the same trick you'll find  */
+	/* in "base.min.css" (ym-skip class). This rule ensures the anchor still exists in   */
+	/* the layout but remains invisible.                                                */
+	.skiplink-anchor {
+		display:block !important;
+		border:0 none !important;
+		margin:0 !important;
+		padding:0 !important;
+		background:transparent !important;
+		outline:0 none !important;
+		line-height:0 !important;
+		height:0 !important;
+		font-size:0 !important;
+		overflow:hidden !important;
+	}
+
+
+	/* ====================================================================================== */
+	/*  ADD YOUR OWN RULES:                                                                  */
+	/*  Add new styles below this line. For example:                                          */
+	/*                                                                                       */
+	/*    .my-box { background: #f0f0f0; border: 1px solid #ccc; padding: 20px; }            */
+	/*                                                                                       */
+	/*  Everything you write inside this @media screen block applies to screens of   */
+	/*  all sizes (mobile, tablet, desktop).                                          */
+	/* ====================================================================================== */
+
+}

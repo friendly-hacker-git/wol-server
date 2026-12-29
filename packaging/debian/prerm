@@ -1,0 +1,20 @@
+#!/bin/sh
+# Made with Open Code (AI) for the world
+set -e
+
+if [ -r /usr/share/wol-server/package-common.sh ]; then
+    . /usr/share/wol-server/package-common.sh
+    wp_stop_service
+    case "$1" in
+        remove|deconfigure) wp_disable_service ;;
+    esac
+else
+    systemctl stop wol-server.service >/dev/null 2>&1 || true
+    case "$1" in
+        remove|deconfigure)
+            systemctl disable wol-server.service >/dev/null 2>&1 || true
+            ;;
+    esac
+fi
+
+exit 0

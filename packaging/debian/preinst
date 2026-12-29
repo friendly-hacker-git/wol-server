@@ -1,0 +1,30 @@
+#!/bin/sh
+# Made with Open Code (AI) for the world
+set -e
+
+WP_APP="/opt/wol-server"
+WP_ETC="/etc/wol-server"
+WP_VAR="/var/lib/wol-server"
+
+systemctl stop wol-server.service >/dev/null 2>&1 || true
+install -d -m 0755 "$WP_ETC"
+
+if [ -d "$WP_APP/WoL/settings" ]; then
+    for file in php-auth-config.php server-config.php translation-config.php device_config.php; do
+        src="$WP_APP/WoL/settings/$file"
+        if [ -f "$src" ] && [ ! -L "$src" ]; then
+            if [ ! -e "$WP_ETC/$file" ]; then
+                cp -a "$src" "$WP_ETC/$file"
+            fi
+            rm -f "$src"
+        fi
+    done
+fi
+
+if [ -d "$WP_APP/data" ] && [ ! -L "$WP_APP/data" ]; then
+    install -d -m 0700 "$WP_VAR"
+    cp -a "$WP_APP/data/." "$WP_VAR/"
+    rm -rf "$WP_APP/data"
+fi
+
+exit 0
