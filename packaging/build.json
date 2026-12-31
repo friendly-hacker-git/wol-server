@@ -130,18 +130,25 @@
       "php-cli (>= 7.4)",
       "php-curl",
       "ca-certificates",
-      "systemd"
+      "systemd",
+      "php-mbstring",
+      "php-mysql",
+      "sshpass"
     ],
     "rpm": [
       "php-cli >= 7.4",
       "php-curl",
       "ca-certificates",
-      "systemd"
+      "systemd",
+      "php-mbstring",
+      "php-mysql",
+      "sshpass"
     ],
     "arch": [
       "php",
       "ca-certificates",
-      "systemd"
+      "systemd",
+      "sshpass"
     ]
   },
   "deb_arches": [
