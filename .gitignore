@@ -8,3 +8,5 @@ flatpak/build/
 flatpak/repo/
 node_modules/
 .DS_Store
+# runtime state of the built-in web server (data/.htaccess stays tracked)
+data/
