@@ -100,6 +100,20 @@ styles or whole pages from one project into another.
 4. Open `index.html` in the browser (redirects to `WoL/index.php`) and log in.
    (Alternative: run `./start-server.sh` and open `http://<machine>:8090/`.)
 
+## Dependencies
+
+- **PHP** with the modules **`php-mbstring`** and **`php-mysql`** (plus
+  `php-curl` for the translation engines) - `php-cli` is enough for the
+  built-in web server.
+- **`sshpass`** must be installed on the PC/server running the app: the
+  shutdown/reboot functions reach the devices via SSH and pass the
+  password to `ssh` through sshpass. Without it those SSH functions
+  cannot work. The system packages below pull it in automatically.
+- Optional, for diagnostics: **`etherwake`**. If a device does not wake
+  up, send the same MAC manually
+  (`sudo etherwake -i <interface> AA:BB:CC:DD:EE:FF`) to see whether the
+  problem is the magic packet itself or the app.
+
 ## Install as a Linux system package
 
 Ready-made packages live in `packages/` (Debian/Ubuntu `.deb`, Fedora `.rpm`
