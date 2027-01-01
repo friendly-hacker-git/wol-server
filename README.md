@@ -15,10 +15,10 @@ Made with Open Code (AI) for the world
 
 
 
-This project prings a beginner friendly easy to use wake on lan server to the world!
+This project brings a beginner friendly easy to use wake on lan server to the world!
 It has a full web GUI and a LOT of features:
 - It shows the live status of your devices.
-- It brings an experimental shutdown and reboot fuction for linux servers that give you ssh access.
+- It brings an experimental shutdown and reboot function for Linux servers that give you ssh access.
 - It has a functionality for scheduled starts via wake on lan!
 - You can use it on your own PC locally as a local only web app or on a local web server from within your complete home network.
 
